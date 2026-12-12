@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/duu5ede4m/image/upload/v1786955813/icon_hq6l1p.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <meta name="theme-color" content="#0f1c2e" />
+  <title>EventSpot - Event Venue Booking Platform</title>
+  <meta name="description" content="EventSpot is an event venue booking platform. Discover, compare, and book banquet halls and event venues for weddings, corporate events, and celebrations." />
+
+  <!--
+    Initial loader (single implementation).
+    - Painted before any JavaScript bundle is parsed, so there is no blank flash.
+    - Removed by src/utils/appLoader.js once React has mounted and the saved
+      session has been restored (see AppReadyGate in src/App.jsx).
+    - The inline script at the bottom of <body> is a watchdog: if the app has not
+      started in time it replaces the spinner with a message and a Reload button.
+  -->
+  <style>
+    :root {
+      --al-bg: #f8f9fa;
+      --al-text: #0f1c2e;
+      --al-muted: #486581;
+      --al-track: rgba(212, 175, 55, 0.2);
+      --al-accent: #d4af37;
+    }
+    html.dark {
+      --al-bg: #0f1c2e;
+      --al-text: #ffffff;
+      --al-muted: #9fb3c8;
+      --al-track: rgba(212, 175, 55, 0.18);
+    }
+
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--al-bg);
+      color: var(--al-text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease-out, visibility 0.35s;
+    }
+    #app-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    #app-loader .al-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 320px;
+      animation: al-enter 0.4s ease-out both;
+    }
+
+    #app-loader .al-mark {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 20px;
+    }
+    #app-loader .al-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid var(--al-track);
+      border-top-color: var(--al-accent);
+      animation: al-spin 1s linear infinite;
+    }
+    #app-loader .al-dot {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: var(--al-accent);
+      color: #0f1c2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    #app-loader .al-brand {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    #app-loader .al-brand span { color: var(--al-accent); }
+    #app-loader .al-tagline {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--al-muted);
+    }
+    #app-loader .al-status {
+      margin: 20px 0 0;
+      min-height: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--al-muted);
+    }
+
+    #app-loader .al-actions { display: none; margin-top: 16px; }
+    #app-loader .al-actions button {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--al-accent);
+      color: #0f1c2e;
+    }
+    #app-loader .al-actions button:focus-visible { outline: 2px solid var(--al-text); outline-offset: 2px; }
+    #app-loader.is-slow .al-actions,
+    #app-loader.is-error .al-actions { display: block; }
+    #app-loader.is-error .al-ring { animation: none; border-color: var(--al-track); }
+
+    @keyframes al-spin { to { transform: rotate(360deg); } }
+    @keyframes al-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Reduced motion: no spinning or entrance animation, and no fade. */
+    @media (prefers-reduced-motion: reduce) {
+      #app-loader, #app-loader .al-card { transition: none; animation: none; }
+      #app-loader .al-ring { animation: none; border-top-color: var(--al-accent); }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="al-card">
+      <div class="al-mark" aria-hidden="true">
+        <div class="al-ring"></div>
+        <div class="al-dot">E</div>
+      </div>
+      <p class="al-brand">Event<span>Spot</span></p>
+      <p class="al-tagline">Event Venue Booking Platform</p>
+      <p class="al-status" id="app-loader-status">Loading application…</p>
+      <div class="al-actions">
+        <button type="button" onclick="window.location.reload()">Reload page</button>
+      </div>
+      <noscript>
+        <p class="al-status">EventSpot needs JavaScript to run. Please enable JavaScript in your browser and reload the page.</p>
+      </noscript>
+    </div>
+  </div>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+
+  <script>
+    // Loader watchdog and early theme. Classic script on purpose: it must run
+    // even if the module bundle fails to download or throws while starting.
+    (function () {
+      try {
+        // Mirror ThemeContext so the loader (and first paint) use the right theme.
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) document.documentElement.classList.add("dark");
+      } catch (e) { /* storage unavailable: fall back to the light loader */ }
+
+      function loader() { return document.getElementById("app-loader"); }
+      function setStatus(text) {
+        var el = document.getElementById("app-loader-status");
+        if (el) el.textContent = text;
+      }
+      function fail(text) {
+        var l = loader();
+        if (!l) return;
+        l.classList.add("is-error");
+        l.setAttribute("aria-busy", "false");
+        setStatus(text);
+      }
+
+      // The app bundle failed to download (network error, blocked script, etc.).
+      window.addEventListener("error", function (e) {
+        var t = e && e.target;
+        if (t && t.tagName === "SCRIPT") fail("EventSpot could not be loaded. Check your connection and reload the page.");
+      }, true);
+
+      // Still starting after 8s: keep the spinner, but offer a way out.
+      setTimeout(function () {
+        var l = loader();
+        if (!l || l.classList.contains("is-error")) return;
+        l.classList.add("is-slow");
+        setStatus("This is taking longer than usual…");
+      }, 8000);
+
+      // Still here after 20s: never leave the spinner up indefinitely.
+      setTimeout(function () {
+        var l = loader();
+        if (!l) return;
+        var root = document.getElementById("root");
+        if (root && root.hasChildNodes()) {
+          l.classList.add("is-hidden"); // app rendered but never signalled ready
+          setTimeout(function () { if (l.parentNode) l.parentNode.removeChild(l); }, 500);
+        } else {
+          fail("EventSpot is having trouble starting. Please reload the page.");
+        }
+      }, 20000);
+    })();
+  </script>
+</body>
+
+</html>
