@@ -351,7 +351,7 @@ const Contact = () => {
             <div className="bg-white dark:bg-surface-800 rounded-2xl shadow-lg overflow-hidden border border-gray-100 dark:border-surface-700">
               <div className="w-full h-[450px]">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3276.556589795626!2d72.28680277555038!3d34.791936372887434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dc179eafdd2ea7%3A0x4dd833268f21905f!2sDr%20Khan%20Shaheed%20Govt%20Degree%20College%20Kabal%20Swat!5e0!3m2!1sen!2s!4v1780982018483!5m2!1sen!2s"
+                  src="https://www.google.com/maps?q=Green+Chowk,+Mingora,+Swat,+Pakistan&z=15&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
