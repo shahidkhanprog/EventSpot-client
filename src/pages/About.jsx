@@ -9,32 +9,31 @@ import { useTranslation } from "react-i18next";
 const About = () => {
   const { t } = useTranslation();
 
-  // Team members data (can later be fetched from an API)
+
   const team = [
     {
-      name: "Nouman Ahmed",
+      name: "Sohail Khan",
       role: "Founder & Lead Developer",
-      image:
-        "https://res.cloudinary.com/duu5ede4m/image/upload/v1786812521/profile2_pnh5ib.png",
+      image: "/images/sohail-khan.png",
       description:
-        "Designed and developed the EventSpot platform end to end.",
+        "Led the overall development of EventSpot, including core functionality and the venue booking management system.",
     },
     {
-      name: "Prof. Naveed Ahmad",
-      role: "Project Supervisor & Mentor",
-      image:
-        "https://res.cloudinary.com/duu5ede4m/image/upload/v1786812488/WhatsApp_Image_2026-08-15_at_7.59.48_PM_qrm2ha.jpg",
+      name: "Muhammad Amin",
+      role: "Co-Founder & Backend Developer",
+      image: "/images/muhammad-amin.png",
       description:
-        "Provides guidance on the platform architecture, product direction, and technical delivery.",
+        "Focused on backend architecture, database management, API development, and platform functionality.",
     },
     {
-      name: "Product & UX Team",
-      role: "Product Design & Experience",
-      image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+      name: "Junaid Khan",
+      role: "Co-Founder & Frontend Developer",
+      image: "/images/junaid-khan.png",
       description:
-        "Focuses on clear, accessible booking journeys for customers and venue owners.",
+        "Focused on user interface development and creating smooth booking experiences for customers and venue owners.",
     },
   ];
+
 
   // Core company values (each value has an icon, title, and description)
   const values = [
@@ -111,12 +110,12 @@ const About = () => {
             {/* Story images (static visuals for brand feel) */}
             <div className="grid grid-cols-2 gap-4">
               <img loading="lazy" decoding="async"
-                src="https://images.pexels.com/photos/1395967/pexels-photo-1395967.jpeg"
+                src="/images/banquet-hall-interior.jpg"
                 alt="Elegant banquet hall interior prepared for an event"
                 className="rounded-lg shadow-lg"
               />
               <img loading="lazy" decoding="async"
-                src="https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg"
+                src="/images/celebration-table-setting.jpg"
                 alt="Decorated tables set up for a celebration"
                 className="rounded-lg shadow-lg mt-8"
               />
@@ -220,9 +219,9 @@ const About = () => {
                       <p className="text-sm text-white/90 pt-3">
                         {member.description}
                       </p>
-                      <span className="mt-4 px-5 py-2 rounded-full border border-white/90 text-sm text-white w-max group-hover:bg-white group-hover:text-black transition-colors">
+                      {/* <span className="mt-4 px-5 py-2 rounded-full border border-white/90 text-sm text-white w-max group-hover:bg-white group-hover:text-black transition-colors">
                         EventSpot Team
-                      </span>
+                      </span> */}
                     </div>
                   </div>
                 </div>

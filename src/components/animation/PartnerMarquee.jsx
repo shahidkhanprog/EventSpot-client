@@ -24,7 +24,7 @@ const PartnerCard = ({ name }) => (
   <div className="w-64 h-36   dark:bg-surface-800 rounded-xl shadow-lg flex flex-col items-center justify-center mx-6">
     <div className="w-12 h-12  rounded-lg flex items-center justify-center mb-3">
       <img loading="lazy" decoding="async"
-        src="https://res.cloudinary.com/duu5ede4m/image/upload/v1786955813/icon_hq6l1p.png"
+        src="/images/partner-icon.png"
         className="w-20 h-16 text-gold-600"
       />
     </div>

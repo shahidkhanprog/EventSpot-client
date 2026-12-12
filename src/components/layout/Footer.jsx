@@ -31,7 +31,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="mb-2">
               <img loading="lazy" decoding="async"
-                src="https://res.cloudinary.com/duu5ede4m/image/upload/v1786954435/logo_vni9fr.svg"
+                src="/color-logo.png"
                 alt="EventSpot"
                 className="h-16 w-auto"
               />

@@ -89,7 +89,7 @@ const BookingCard = ({ booking, onDeleteClick }) => {
         <img loading="lazy" decoding="async"
           src={
             booking.venue?.images?.[0] ||
-            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3"
+            "/images/venue-fallback.jpg"
           }
           alt={booking.venue?.name}
           className="h-full w-full object-cover"
