@@ -77,6 +77,22 @@ function AppReadyGate() {
   return null;
 }
 
+/**
+ * Scrolls to the top whenever the route changes, so each page starts from
+ * the beginning. Skipped for #anchor links (e.g. the Terms table of contents).
+ */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) return;
+    // "instant" overrides the smooth scrolling set on <html> in index.css
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function AppContent() {
   const location = useLocation();
 
@@ -94,6 +110,7 @@ function AppContent() {
         />
       </Helmet>
 
+      <ScrollToTop />
       <AppReadyGate />
       <Navbar />
 
