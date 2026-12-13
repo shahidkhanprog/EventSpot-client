@@ -40,6 +40,7 @@ const AddVenue = () => {
     resolver: yupResolver(venueSchema),
     defaultValues: {
       priceType: "per day",
+      amenities: [],
     },
   });
 
@@ -76,7 +77,7 @@ const AddVenue = () => {
       });
 
       const token = localStorage.getItem("token");
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
       const response = await fetch(`${API_URL}/venues`, {
         method: "POST",
@@ -100,6 +101,16 @@ const AddVenue = () => {
       console.error("Error adding venue:", error);
       toast.error(error.message || "We couldn't add your venue. Please try again.");
     }
+  };
+
+  // Show the step that holds the first invalid field, so errors are never hidden
+  const onInvalid = (formErrors) => {
+    const fields = Object.keys(formErrors);
+    const stepOne = ["name", "location", "address", "description", "capacity"];
+    if (fields.some((f) => stepOne.includes(f))) setCurrentStep(1);
+    else if (fields.includes("amenities")) setCurrentStep(2);
+    else setCurrentStep(3);
+    toast.error(formErrors[fields[0]]?.message || "Please check the form.");
   };
 
   const nextStep = () => {
@@ -209,7 +220,7 @@ const AddVenue = () => {
 
           {/* Form */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
               {/* Step Components */}
               {currentStep === 1 && (
                 <VenueStep1 register={register} errors={errors} />
@@ -251,6 +262,7 @@ const AddVenue = () => {
 
                 {currentStep < 3 ? (
                   <button
+                    key="next"
                     type="button"
                     onClick={nextStep}
                     className="flex items-center space-x-2 bg-gold-600 hover:bg-gold-700 text-white px-6 py-3 rounded-lg transition-colors duration-200"
@@ -260,6 +272,7 @@ const AddVenue = () => {
                   </button>
                 ) : (
                   <button
+                    key="submit"
                     type="submit"
                     disabled={isSubmitting}
                     className="flex items-center space-x-2 bg-gold-600 hover:bg-gold-700 disabled:bg-gold-400 text-white px-6 py-3 rounded-lg transition-colors duration-200"
