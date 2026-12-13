@@ -9,7 +9,7 @@
 export const SITE = {
   name: "EventSpot",
   tagline: "Event Venue Booking Platform",
-  email: "support@eventspot.xyz",
+  email: "eventspot56@gmail.com",
   phone: {
     display: "+92-300-0000000",
     tel: "+923000000000",
