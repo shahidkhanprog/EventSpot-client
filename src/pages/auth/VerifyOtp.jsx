@@ -82,7 +82,9 @@ const VerifyOtp = () => {
       setResendTimer(60);
       setCanResend(false);
     } catch (error) {
-      toast.error(t("auth.verify_otp.error_resend"));
+      toast.error(
+        error.response?.data?.message || t("auth.verify_otp.error_resend"),
+      );
     }
   };
 

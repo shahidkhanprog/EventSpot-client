@@ -193,6 +193,7 @@ const RegistrationForm = ({ role, onSubmit, isSubmitting, onBack }) => {
                       type="text"
                       {...register("name")}
                       onKeyDown={handleNameKeyDown}
+                      autoComplete="name"
                       placeholder={t("auth.name_placeholder")}
                       className={`w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border ${
                         errors.name ? "border-red-500" : "border-gray-200 dark:border-gray-700"
@@ -216,6 +217,7 @@ const RegistrationForm = ({ role, onSubmit, isSubmitting, onBack }) => {
                     <input
                       type="email"
                       {...register("email")}
+                      autoComplete="email"
                       placeholder="you@example.com"
                       className={`w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border ${
                         errors.email ? "border-red-500" : "border-gray-200 dark:border-gray-700"
@@ -240,6 +242,7 @@ const RegistrationForm = ({ role, onSubmit, isSubmitting, onBack }) => {
                       type="tel"
                       {...register("phone")}
                       onKeyDown={handlePhoneKeyDown}
+                      autoComplete="tel"
                       placeholder={t("auth.phone_placeholder")}
                       className={`w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border ${
                         errors.phone ? "border-red-500" : "border-gray-200 dark:border-gray-700"
@@ -263,6 +266,7 @@ const RegistrationForm = ({ role, onSubmit, isSubmitting, onBack }) => {
                     <input
                       type={showPassword ? "text" : "password"}
                       {...register("password")}
+                      autoComplete="new-password"
                       placeholder={t("auth.password_placeholder")}
                       className={`w-full pl-12 pr-12 py-4 bg-gray-50 dark:bg-gray-800 border ${
                         errors.password ? "border-red-500" : "border-gray-200 dark:border-gray-700"
@@ -318,6 +322,7 @@ const RegistrationForm = ({ role, onSubmit, isSubmitting, onBack }) => {
                     <input
                       type={showConfirmPassword ? "text" : "password"}
                       {...register("confirmPassword")}
+                      autoComplete="new-password"
                       placeholder={t("auth.confirm_password_placeholder")}
                       className={`w-full pl-12 pr-12 py-4 bg-gray-50 dark:bg-gray-800 border ${
                         errors.confirmPassword ? "border-red-500" : "border-gray-200 dark:border-gray-700"
